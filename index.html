@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="FadeArtist – Barrie's premier hair salon. Expert fades, beard trims, hot towel shaves, and modern cuts in a refined, welcoming space. Walk-ins and appointments welcome.">
+    <title>FadeArtist | Barrie's Premium Hair Salon & Fade Specialists</title>
+    <style>
+        :root {
+            --primary: #1a1a1a;      /* Deep charcoal */
+            --primary-dark: #0f0f0f;
+            --accent: #bc1436;        /* Vibrant crimson */
+            --accent-light: #d43f5e;
+            --secondary-blush: #e0c8b0;
+            --light-bg: #fefaf7;
+            --gray-light: #f2ede8;
+            --text-dark: #2c2c2c;
+            --text-muted: #6b5b4e;
+            --shadow-sm: 0 12px 24px -8px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.5;
+            color: var(--text-dark);
+            background: white;
+            scroll-behavior: smooth;
+        }
+        .container {
+            width: 90%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        header {
+            background: var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+            padding: 0.9rem 0;
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-weight: 800;
+            font-size: 1.7rem;
+            letter-spacing: -0.3px;
+            color: white;
+        }
+        .logo span {
+            color: var(--accent);
+        }
+        .logo small {
+            font-size: 0.65rem;
+            font-weight: 400;
+            display: block;
+            color: #b9a88c;
+            letter-spacing: 0.5px;
+        }
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        nav a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #f0ece4;
+            transition: var(--transition);
+        }
+        nav a:hover {
+            color: var(--accent);
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            color: white;
+            padding: 0.85rem 2rem;
+            border-radius: 40px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 6px 14px rgba(188,20,54,0.3);
+            border: none;
+        }
+        .btn:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 22px rgba(188,20,54,0.35);
+        }
+        .hero {
+            background: linear-gradient(115deg, rgba(26,26,26,0.88) 0%, rgba(15,15,15,0.85) 100%), url('https://fadeartist.ca/wp-content/uploads/2025/08/fade-artist-inside-shop-view-scaled.webp');
+            background-size: cover;
+            background-position: center 35%;
+            padding: 5rem 0 6rem;
+            text-align: center;
+            color: white;
+        }
+        .hero-badge {
+            background: rgba(188,20,54,0.2);
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            border-left: 3px solid var(--accent);
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.92;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            color: var(--primary);
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .feature-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.8rem;
+            transition: var(--transition);
+            border: 1px solid #e8dfd2;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+        }
+        .feature-card i {
+            font-size: 2.2rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2.5rem 0;
+        }
+        .service-card {
+            background: white;
+            border-radius: 28px;
+            padding: 2rem;
+            transition: var(--transition);
+            border: 1px solid #ede3d6;
+            box-shadow: var(--shadow-sm);
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: var(--shadow-md);
+        }
+        .service-icon {
+            font-size: 2.3rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+        .article-full {
+            background: white;
+            border-radius: 32px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #ede3d6;
+            transition: var(--transition);
+        }
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            border-bottom: 1px solid #e2d8cc;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            color: #7a6a58;
+            font-size: 0.85rem;
+        }
+        .article-content {
+            line-height: 1.75;
+            font-size: 1.03rem;
+        }
+        .article-content h3 {
+            margin: 1.5rem 0 0.8rem;
+            color: var(--primary);
+            font-size: 1.4rem;
+        }
+        .article-content ul, .article-content ol {
+            margin: 1rem 0 1rem 1.8rem;
+        }
+        .article-content blockquote {
+            border-left: 5px solid var(--accent);
+            background: #fef6f0;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            margin: 1.5rem 0;
+            font-style: italic;
+        }
+        .disclaimer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e2d8cc;
+            font-size: 0.8rem;
+            color: #7a6a58;
+        }
+        .contact-block {
+            background: var(--light-bg);
+            padding: 2.5rem;
+            border-radius: 32px;
+            margin: 2rem 0;
+            text-align: center;
+            border: 1px solid #e2d8cc;
+        }
+        .map {
+            height: 380px;
+            border-radius: 28px;
+            overflow: hidden;
+            margin: 2rem 0;
+            box-shadow: var(--shadow-md);
+        }
+        .hero-image {
+            width: 100%;
+            border-radius: 32px;
+            margin: 1rem 0;
+            box-shadow: var(--shadow-md);
+            object-fit: cover;
+        }
+        footer {
+            background: var(--primary);
+            color: #e8e0d4;
+            padding: 3rem 0 1rem;
+            margin-top: 2rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-col h4 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+        }
+        @media (max-width: 780px) {
+            .header-container {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="container header-container">
+        <div class="logo">Fade<span>Artist</span><small>Barrie Hair Salon</small></div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#barbers">Barbers</a></li>
+                <li><a href="#articles">Insights</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- Hero section -->
+<section id="home" class="hero">
+    <div class="container">
+        <div class="hero-badge">✂️ Barrie's Finest Fade Specialists</div>
+        <h1>Top-Tier Hair & Fade Artistry<br>in Barrie</h1>
+        <p>Precision cuts, modern fades, hot towel shaves, and expert beard grooming — crafted by passionate barbers.</p>
+        <a href="tel:+17058960003" class="btn" style="margin-top: 1.8rem;">📅 Book Your Cut →</a>
+    </div>
+</section>
+
+<!-- Primary image from FadeArtist website -->
+<div class="container">
+    <img class="hero-image" src="https://fadeartist.ca/wp-content/uploads/2026/01/manage-bulk-hairs.webp" alt="Expert barber managing bulk hair with precision">
+    <p style="text-align: center; color: #7a6a58; margin-top: 0.5rem; font-size: 0.85rem;">Precision cutting — tailored to your style and texture</p>
+</div>
+
+<!-- Key value props from real website -->
+<section class="container">
+    <div class="feature-grid">
+        <div class="feature-card"><i class="fas fa-cut"></i><h3>Expert Fades & Tapers</h3><p>Burst fades, low/mid/high fades, buzz cuts — crisp, clean, and tailored.</p></div>
+        <div class="feature-card"><i class="fas fa-hot-tub"></i><h3>Hot Towel Shaves</h3><p>Relaxing straight razor shave that opens pores and leaves skin fresh.</p></div>
+        <div class="feature-card"><i class="fas fa-beard"></i><h3>Beard Sculpting</h3><p>Precision line-ups, trims, and shaping to complement your jawline.</p></div>
+    </div>
+</section>
+
+<!-- Services section (expanded based on real offerings) -->
+<section id="services" class="container">
+    <h2 class="section-title">Grooming Services</h2>
+    <div class="services-grid">
+        <div class="service-card"><i class="fas fa-cut service-icon"></i><h3>Hair Fades & Tapers</h3><p>Expertly blended fades — burst, skin, drop fade — with sharp, clean lines.</p></div>
+        <div class="service-card"><i class="fas fa-scissors service-icon"></i><h3>Classic & Modern Cuts</h3><p>From traditional clipper cuts to scissor-only styles, we tailor every cut.</p></div>
+        <div class="service-card"><i class="fas fa-hot-tub service-icon"></i><h3>Hot Towel Straight Shave</h3><p>Ultimate smooth shave with hot towel, pre-shave oil, and premium creams.</p></div>
+        <div class="service-card"><i class="fas fa-beard service-icon"></i><h3>Beard Trim & Line-Up</h3><p>Shape, define, and maintain your beard for a sharp, polished look.</p></div>
+        <div class="service-card"><i class="fas fa-ring service-icon"></i><h3>Wedding & Event Grooming</h3><p>Group packages for grooms, wedding parties, and special occasions.</p></div>
+        <div class="service-card"><i class="fas fa-spray-can service-icon"></i><h3>Hair Washing & Styling</h3><p>Optional shampoo + styling to complete your fresh cut experience.</p></div>
+    </div>
+</section>
+
+<!-- Meet the barbers section (real barber names from website) -->
+<section id="barbers" class="container" style="background: #fefaf2; border-radius: 48px; padding: 2rem 1.5rem; margin: 2rem auto;">
+    <h2 class="section-title">Meet Your Barbers</h2>
+    <div class="feature-grid" style="margin-bottom: 0;">
+        <div class="feature-card" style="background: white;"><i class="fas fa-user-alt"></i><h3>Dante</h3><p>Master of precision fades and modern styles.</p></div>
+        <div class="feature-card" style="background: white;"><i class="fas fa-user-alt"></i><h3>Tiffin</h3><p>Beard sculpting and classic cuts specialist.</p></div>
+        <div class="feature-card" style="background: white;"><i class="fas fa-user-alt"></i><h3>Ilan</h3><p>Texture expert — curly, coarse, and straight hair.</p></div>
+        <div class="feature-card" style="background: white;"><i class="fas fa-user-alt"></i><h3>Tommy</h3><p>Burst fades and hot towel shave artist.</p></div>
+        <div class="feature-card" style="background: white;"><i class="fas fa-user-alt"></i><h3>JC</h3><p>Creative designs and razor work.</p></div>
+        <div class="feature-card" style="background: white;"><i class="fas fa-user-alt"></i><h3>Dezi</h3><p>Men's grooming and wedding specialist.</p></div>
+    </div>
+</section>
+
+<!-- Second image from website (shop interior) -->
+<div class="container">
+    <img class="hero-image" src="https://fadeartist.ca/wp-content/uploads/2025/08/fade-artist-inside-shop-view-scaled.webp" alt="FadeArtist modern barbershop interior">
+    <p style="text-align: center; color: #7a6a58; margin-top: 0.5rem; font-size: 0.85rem;">Modern, welcoming space — where every cut is crafted</p>
+</div>
+
+<!-- ============================================================ -->
+<!-- ========== 📝 COMPLETE ARTICLE SECTION ===================== -->
+<!-- ========== REPLACE WITH YOUR FULL ARTICLE TEXT ============ -->
+<!-- ============================================================ -->
+<section id="articles" class="container">
+    <h2 class="section-title">Grooming Insights & Style Tips</h2>
+ 
+<h1>Complete Guide to Choosing the Best Barber Shop in Barrie: Style, Precision, and Modern Grooming</h1>
+
+<p>Finding a skilled barber is essential for maintaining a sharp, clean, and confident appearance. Whether you want a classic haircut, a modern fade, or a full grooming experience, choosing the right barber makes all the difference. Many clients searching locally for high-quality grooming services look for a trusted <a href="http://fadeartist.ca/"><strong>barber shop barrie</strong></a> that offers professional barbers, precision cuts, and modern styling techniques. Fade Artist is a professional barber shop known for delivering sharp fades, detailed grooming, and high-quality men’s haircut services tailored to individual style preferences.</p>
+
+<p>A barber shop is more than just a place for haircuts—it is a grooming destination where skilled barbers specialize in precision cutting, beard shaping, and modern men’s styling. The goal is to help clients look sharp, feel confident, and maintain a clean, professional appearance.</p>
+
+<p>In a growing city like Barrie, grooming and personal style have become increasingly important. Men today expect more than basic haircuts—they want detailed fades, beard sculpting, and personalized styling that reflects their personality.</p>
+
+<p>Fade Artist provides expert barbering services designed to deliver clean cuts, sharp lines, and modern grooming experiences for every client.</p>
+
+<h2>What Is a Barber Shop?</h2>
+
+<p>A barber shop is a professional grooming establishment specializing in men’s haircuts, beard trimming, shaving, and styling services. Barbers are trained in precision cutting techniques that focus on clean lines and structured styles.</p>
+
+<p>Unlike general salons, barber shops are specifically designed for men’s grooming needs, offering services such as fades, tapers, undercuts, and beard shaping.</p>
+
+<p>Barber shops also provide a social and relaxed environment where clients can enjoy professional grooming while engaging in conversation and community interaction.</p>
+
+<p>Fade Artist is a modern barber shop focused on delivering high-quality grooming services tailored to today’s style trends.</p>
+
+<h2>Why Choosing the Right Barber Shop Matters</h2>
+
+<p>Choosing the right barber shop is important because a haircut significantly impacts personal appearance and confidence. A poorly executed haircut can affect overall style and self-image.</p>
+
+<p>Professional barbers understand head shape, hair texture, and growth patterns, allowing them to create balanced and precise styles.</p>
+
+<p>High-quality barber shops also maintain hygiene standards and use professional tools to ensure safe and effective grooming.</p>
+
+<p>Fade Artist ensures every client receives expert attention and precision styling for a sharp, polished look.</p>
+
+<h2>Popular Barber Services in Barrie</h2>
+
+<p>Barber shops offer a wide range of grooming services tailored to modern men’s needs. Haircuts and fades are among the most requested services, providing clean and structured styles.</p>
+
+<p>Beard trimming and shaping services help maintain a well-groomed appearance and enhance facial structure.</p>
+
+<p>Hot towel shaves and line-ups provide a sharp, clean finish for special occasions or regular maintenance.</p>
+
+<p>Fade Artist offers a full range of professional barber services designed for precision and style.</p>
+
+<h2>Modern Fade Haircuts and Styling Trends</h2>
+
+<p>Fade haircuts are one of the most popular modern styles in barber shops today. They involve gradually blending hair from short to long, creating a clean and smooth transition.</p>
+
+<p>Low fades, mid fades, and high fades each offer different styles depending on personal preference and face shape.</p>
+
+<p>Textured cuts and modern undercuts are also popular choices for clients seeking a trendy and stylish appearance.</p>
+
+<p>Fade Artist specializes in modern fade techniques that deliver sharp and professional results.</p>
+
+<h2>Beard Grooming and Maintenance</h2>
+
+<p>Beard grooming is an essential part of men’s style and requires precision trimming and shaping to maintain a clean look.</p>
+
+<p>Professional barbers shape beards according to face structure, enhancing jawline definition and symmetry.</p>
+
+<p>Beard maintenance also includes trimming, outlining, and conditioning to keep facial hair healthy and neat.</p>
+
+<p>Fade Artist provides expert beard grooming services tailored to individual style preferences.</p>
+
+<h2>The Importance of Precision in Barbering</h2>
+
+<p>Precision is the foundation of professional barbering. Every cut must be carefully measured and executed to ensure symmetry and balance.</p>
+
+<p>Barbers use clippers, scissors, and razors with skill and accuracy to create clean lines and detailed finishes.</p>
+
+<p>Attention to detail ensures that each client leaves with a sharp, well-defined haircut that suits their face and style.</p>
+
+<p>Fade Artist emphasizes precision in every haircut and grooming service.</p>
+
+<h2>Tools and Techniques Used in Barber Shops</h2>
+
+<p>Modern barber shops use advanced tools such as professional clippers, trimmers, straight razors, and styling products.</p>
+
+<p>These tools allow barbers to create clean fades, sharp lines, and detailed beard work.</p>
+
+<p>Techniques such as blending, tapering, and texturizing are used to achieve modern hairstyles.</p>
+
+<p>Fade Artist combines traditional barbering skills with modern tools for optimal results.</p>
+
+<h2>Hair Consultation and Style Selection</h2>
+
+<p>Consultation is an important step in achieving the perfect haircut. Barbers assess hair type, face shape, and personal preferences before starting.</p>
+
+<p>This helps ensure that the chosen style matches the client’s personality and lifestyle.</p>
+
+<p>Good communication between barber and client leads to better results and satisfaction.</p>
+
+<p>Fade Artist prioritizes consultation to deliver personalized grooming experiences.</p>
+
+<h2>Benefits of Visiting a Professional Barber Shop</h2>
+
+<p>Visiting a professional barber shop ensures high-quality grooming and expert-level styling.</p>
+
+<p>Clients benefit from precision cuts, modern techniques, and personalized attention.</p>
+
+<p>Professional barbers also provide advice on maintenance and styling to keep hair looking fresh between visits.</p>
+
+<p>Fade Artist offers a premium barbering experience focused on quality and customer satisfaction.</p>
+
+<h2>Hygiene and Cleanliness in Barber Shops</h2>
+
+<p>Hygiene is essential in any professional barber shop. Clean tools and sanitized equipment help prevent infections and ensure safety.</p>
+
+<p>Barbers regularly disinfect clippers, combs, and razors between clients.</p>
+
+<p>A clean environment also enhances comfort and professionalism.</p>
+
+<p>Fade Artist maintains strict hygiene standards for all grooming services.</p>
+
+<h2>Common Mistakes to Avoid When Choosing a Barber Shop</h2>
+
+<p>One common mistake is choosing a barber based only on price instead of skill and experience.</p>
+
+<p>Another mistake is not reviewing a barber’s portfolio or previous work before booking an appointment.</p>
+
+<p>Ignoring communication during consultation can also lead to unsatisfactory results.</p>
+
+<p>Fade Artist helps clients avoid these issues by providing expert service and clear communication.</p>
+
+<h2>Men’s Grooming Trends in Barrie</h2>
+
+<p>Modern grooming trends in Barrie include fades, textured cuts, and well-defined beard styles.</p>
+
+<p>Men are increasingly focusing on personal appearance and professional grooming services.</p>
+
+<p>Barber shops are adapting to these trends by offering advanced styling techniques and customized services.</p>
+
+<p>Fade Artist stays updated with modern grooming trends to deliver stylish results.</p>
+
+<h2>Why Fade Artist Stands Out</h2>
+
+<p>Fade Artist is known for delivering precision haircuts and high-quality barber services in Barrie.</p>
+
+<p>The shop focuses on modern techniques, sharp fades, and detailed grooming for every client.</p>
+
+<p>Clients receive personalized attention and expert advice for maintaining their style.</p>
+
+<p>Fade Artist continues to build a strong reputation for professional barbering services.</p>
+
+<h2>Conclusion</h2>
+
+<p>Choosing the right barber shop in Barrie is essential for achieving a clean, stylish, and confident look. Professional barbers provide precision cuts, modern styling, and personalized grooming services tailored to each client.</p>
+
+<p>Fade Artist delivers high-quality barbering services designed to meet the needs of clients seeking expert grooming, modern styles, and professional care.</p>
+
+
+<!-- ==================== END ARTICLE ZONE ====================== -->
+
+<!-- Contact & Map Section (real address from website) -->
+<section id="contact" class="container">
+    <h2 class="section-title">Visit Our Studio</h2>
+    <div class="contact-block">
+        <p style="max-width: 700px; margin: 0 auto 1rem;">Walk-ins welcome or book ahead — we look forward to crafting your next look.</p>
+        <div class="contact-info" style="margin: 1.2rem 0;">
+            <p><strong>📞 Phone:</strong> <a href="tel:+17058960003" style="color: var(--accent);">+1 (705) 896-0003</a></p>
+            <p><strong>✉️ Email:</strong> fadeartistt@gmail.com</p>
+            <p><strong>📍 Studio Address:</strong> 2-431 Huronia Rd, Barrie, ON, Canada</p>
+            <p><strong>⏰ Hours:</strong> Tue-Wed 10am–8pm | Thu-Sat 9am–8pm | Sun 10am–8pm | Monday Closed</p>
+            <p><strong>🅿️ Free parking • Walk-ins welcome</strong></p>
+        </div>
+        <a href="tel:+17058960003" class="btn">📞 Call to Book</a>
+    </div>
+    <div class="map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2852.9946883799694!2d-79.6636633!3d44.3511603!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882abd013eedf76f%3A0x93fec7b8f0189532!2sBarrie%20Hair%20Salon%20-%20FadeArtist!5e0!3m2!1sen!2spl!4v1758302507757!5m2!1sen!2spl" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>FadeArtist</h4>
+                <p>Barrie's premier hair salon specializing in fades, beard grooming, and hot towel shaves. Where every cut is crafted, every fade is an art.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <p>Hair Fades • Tapers • Hot Towel Shaves • Beard Trims • Wedding Grooming • Kids' Cuts</p>
+            </div>
+            <div class="footer-col">
+                <h4>Studio Info</h4>
+                <p>📞 (705) 896-0003</p>
+                <p>✉️ fadeartistt@gmail.com</p>
+                <p>📍 2-431 Huronia Rd, Barrie, ON</p>
+                <p>✂️ Walk-ins & appointments welcome</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 FadeArtist — Barrie's trusted hair salon and fade specialists.
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const target = this.getAttribute('href');
+            if (target && target !== '#') {
+                const targetElement = document.querySelector(target);
+                if (targetElement) {
+                    e.preventDefault();
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>
